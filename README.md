@@ -37,6 +37,8 @@ It keeps itself up to date while Steam runs.
 
 - **Lua Tools collection:** every game with a script in `config/stplug-in` lands in one library collection.
 - **Stays current:** checks every 15 seconds and updates the collection when scripts or settings change.
+- **Status you can see:** a Refresh now button and a line showing when the list was last checked, or why a check failed.
+- **Survives bad settings:** a damaged saved setting is ignored and the defaults are used, so the plugin still starts.
 - **Original settings kept:** the four settings from the Steamtools plugin still work.
 - **Last game fixed:** the original plugin skipped the last game in the list; this one does not.
 

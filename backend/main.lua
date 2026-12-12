@@ -5,6 +5,11 @@ local fs = require("fs")
 -- BACKEND
 
 function luatools_get_ids(showDisabled)
+    -- The frontend sends { showDisabled = <bool> }; accept a plain boolean too.
+    if type(showDisabled) == "table" then
+        showDisabled = showDisabled.showDisabled
+    end
+
     local path = fs.join(millennium.steam_path(), "config", "stplug-in"):gsub("\\", "/")
 
     if not fs.exists(path) then
@@ -13,8 +18,13 @@ function luatools_get_ids(showDisabled)
 
     local ids = {}
     local entries, err = fs.list(path)
+    if not entries then
+        logger:error("Could not list " .. path .. ": " .. tostring(err))
+        return ""
+    end
     for _,v in ipairs(entries) do
-        if string.find(v.name, ".lua") and (showDisabled or not string.find(v.name, "disabled")) then 
+        local isLua = v.name:match("%.lua$") or v.name:match("%.lua%.disabled$")
+        if isLua and (showDisabled or not v.name:find("disabled", 1, true)) then 
             local id = v.name:match("%d+")
             if id then
                 table.insert(ids, id)

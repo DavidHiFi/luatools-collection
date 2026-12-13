@@ -1,2 +1,7 @@
+# Dependencies with install scripts that are allowed to run.
+# pnpm 10 and older read onlyBuiltDependencies (a list); pnpm 12 reads allowBuilds (a map).
+# @parcel/watcher is webpack's file watcher - it needs its native binary built.
 onlyBuiltDependencies:
   - '@parcel/watcher'
+allowBuilds:
+  '@parcel/watcher': true
